@@ -2,167 +2,863 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mahan | Personal Journal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta name="theme-color" content="#101010">
+<meta name="description" content="Mahan's personal archive of ideas, essays and discoveries.">
 
-    body {
-      font-family: Tahoma, sans-serif;
-      background: #faf9f6;
-      color: #242424;
-      line-height: 1.9;
-    }
+<title>MAHAN — Personal Archive</title>
 
-    header {
-      max-width: 850px;
-      margin: auto;
-      padding: 30px 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #e5e2dc;
-    }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
 
-    .logo {
-      font-size: 22px;
-      font-weight: bold;
-      letter-spacing: 1px;
-    }
+:root {
+  --bg: #101010;
+  --surface: #181818;
+  --surface2: #202020;
+  --text: #f2f0eb;
+  --muted: #92908a;
+  --line: #30302e;
+  --gold: #c9a96e;
+  --gold-light: #e4c58c;
+  --header: rgba(16,16,16,.88);
+}
 
-    nav a {
-      color: #555;
-      text-decoration: none;
-      margin-right: 15px;
-      font-size: 14px;
-    }
+body.light {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface2: #eeece6;
+  --text: #24231f;
+  --muted: #77736b;
+  --line: #dedbd3;
+  --gold: #99743c;
+  --gold-light: #745323;
+  --header: rgba(246,244,239,.9);
+}
 
-    main {
-      max-width: 800px;
-      margin: 90px auto;
-      padding: 0 24px;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    .intro {
-      margin-bottom: 75px;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    .intro span {
-      color: #888;
-      font-size: 13px;
-    }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  line-height: 1.9;
+  transition: background .3s, color .3s;
+}
 
-    h1 {
-      font-size: 42px;
-      margin: 15px 0;
-    }
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-    .intro p {
-      color: #777;
-      font-size: 16px;
-    }
+button, input {
+  font: inherit;
+}
 
-    h2 {
-      font-size: 21px;
-      margin-bottom: 25px;
-    }
+.container {
+  width: min(1080px, 90%);
+  margin: auto;
+}
 
-    .article {
-      padding: 24px 0;
-      border-bottom: 1px solid #e5e2dc;
-    }
+/* NAVIGATION */
 
-    .article small {
-      color: #999;
-    }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--header);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
 
-    .article h3 {
-      font-size: 19px;
-      margin: 8px 0;
-    }
+.nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
-    .article p {
-      color: #777;
-      font-size: 14px;
-    }
+.logo {
+  font-family: Arial, sans-serif;
+  direction: ltr;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
 
-    footer {
-      text-align: center;
-      color: #999;
-      padding: 35px;
-      font-size: 12px;
-    }
+.logo span {
+  color: var(--gold);
+}
 
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 32px;
-      }
+.nav-links {
+  display: flex;
+  gap: 32px;
+  font-size: 13px;
+  color: var(--muted);
+}
 
-      main {
-        margin-top: 55px;
-      }
-    }
-  </style>
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: 50%;
+  width: 39px;
+  height: 39px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  padding: 115px 0 100px;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  direction: ltr;
+  display: inline-block;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 76px);
+  line-height: 1.45;
+  font-weight: 700;
+  margin: 20px 0;
+  max-width: 800px;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero-description {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 540px;
+}
+
+.hero-bottom {
+  margin-top: 55px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.primary-btn {
+  background: var(--gold);
+  color: #15120d;
+  padding: 12px 23px;
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-block;
+  transition: .2s;
+}
+
+.primary-btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-3px);
+}
+
+.hero-note {
+  font-family: Arial, sans-serif;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 2px;
+  direction: ltr;
+}
+
+/* SECTION */
+
+section {
+  padding: 85px 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-size: 28px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.section-number {
+  color: var(--gold);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* FEATURED */
+
+.featured {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  min-height: 310px;
+  overflow: hidden;
+}
+
+.featured-visual {
+  background:
+    radial-gradient(circle at 50% 45%, #5c482c 0%, #282119 25%, #171615 70%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  position: relative;
+}
+
+.featured-visual::after {
+  content: 'IDEAS / 001';
+  position: absolute;
+  bottom: 20px;
+  left: 22px;
+  font-family: Arial;
+  color: #b5a184;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.orbit {
+  width: 155px;
+  height: 155px;
+  border: 1px solid rgba(228,197,140,.6);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.orbit::before {
+  content: '';
+  position: absolute;
+  width: 210px;
+  height: 75px;
+  border: 1px solid rgba(228,197,140,.4);
+  border-radius: 50%;
+  transform: rotate(-35deg);
+}
+
+.orbit span {
+  color: #e4c58c;
+  font-family: Georgia, serif;
+  font-size: 48px;
+}
+
+.featured-content {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.category {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.featured-content h3 {
+  font-size: 25px;
+  margin: 15px 0;
+}
+
+.featured-content p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.read-link {
+  margin-top: 25px;
+  color: var(--gold);
+  font-size: 13px;
+  display: inline-block;
+}
+
+/* ARTICLES */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.filter {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  padding: 7px 17px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.filter.active,
+.filter:hover {
+  background: var(--gold);
+  color: #15120d;
+  border-color: var(--gold);
+}
+
+.search {
+  width: 100%;
+  padding: 13px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  outline: none;
+  margin-bottom: 28px;
+  border-radius: 4px;
+}
+
+.search:focus {
+  border-color: var(--gold);
+}
+
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 28px;
+  transition: .25s;
+}
+
+.article:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+}
+
+.article-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.article h3 {
+  font-size: 19px;
+  margin: 22px 0 10px;
+}
+
+.article p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.article a {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.empty {
+  display: none;
+  color: var(--muted);
+  padding: 30px 0;
+}
+
+/* ABOUT */
+
+.about {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.about h2 {
+  font-size: 35px;
+  margin: 15px 0;
+}
+
+.about p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about-symbol {
+  font-family: Georgia, serif;
+  font-size: 130px;
+  color: var(--gold);
+  text-align: center;
+  opacity: .8;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 45px 0;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-inner p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.back-top {
+  color: var(--gold);
+  font-size: 12px;
+}
+
+/* ANIMATION */
+
+.reveal {
+  animation: appear .8s both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+  .nav {
+    height: 65px;
+  }
+
+  .nav-links {
+    gap: 13px;
+    font-size: 11px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .hero {
+    padding: 85px 0 65px;
+  }
+
+  .hero-bottom {
+    align-items: start;
+    gap: 20px;
+    flex-direction: column;
+  }
+
+  .featured {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-visual {
+    min-height: 230px;
+  }
+
+  .featured-content {
+    padding: 25px;
+  }
+
+  .articles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-inner {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .about-symbol {
+    font-size: 85px;
+  }
+
+  .section-heading h2 {
+    font-size: 23px;
+  }
+
+  section {
+    padding: 60px 0;
+  }
+
+  .footer-inner {
+    gap: 15px;
+    flex-direction: column;
+    align-items: start;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">MAHAN.</div>
+<header>
+  <div class="container nav">
 
-    <nav>
+    <a href="#" class="logo">MAHAN<span>.</span></a>
+
+    <nav class="nav-links">
       <a href="#home">خانه</a>
-      <a href="#articles">مقالات</a>
+      <a href="#articles">نوشته‌ها</a>
       <a href="#about">درباره من</a>
     </nav>
-  </header>
 
-  <main id="home">
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="تغییر تم">☼</button>
+    </div>
 
-    <section class="intro">
-      <span>PERSONAL JOURNAL</span>
+  </div>
+</header>
 
-      <h1>اندیشه‌ها و نوشته‌ها</h1>
+<main>
 
-      <p>
-        مجموعه‌ای از افکار، آموخته‌ها،
-        کشفیات و نوشته‌های من.
-      </p>
-    </section>
+<div class="container">
 
-    <section id="articles">
-      <h2>آخرین نوشته‌ها</h2>
+  <section class="hero reveal" id="home">
 
-      <article class="article">
-        <small>SCIENCE · 2026</small>
-        <h3>جهان و پرسش‌های بی‌پایان آن</h3>
-        <p>نگاهی به شگفتی‌های جهان و پرسش‌هایی که هنوز پاسخ روشنی ندارند.</p>
+    <span class="eyebrow">A PERSONAL SPACE FOR IDEAS</span>
+
+    <h1>
+      جایی برای<br>
+      <span>اندیشیدن، نوشتن</span><br>
+      و کشف کردن.
+    </h1>
+
+    <p class="hero-description">
+      اینجا آرشیوی از افکار، نوشته‌ها و ایده‌هایی است
+      که ارزش ماندن و دوباره خواندن دارند.
+    </p>
+
+    <div class="hero-bottom">
+
+      <a href="#articles" class="primary-btn">
+        کشف نوشته‌ها ←
+      </a>
+
+      <span class="hero-note">THINK · WRITE · DISCOVER</span>
+
+    </div>
+
+  </section>
+
+
+  <section>
+
+    <div class="section-heading">
+      <div>
+        <span class="section-number">01 / SELECTED</span>
+        <h2>نوشته منتخب</h2>
+      </div>
+      <p>یک نگاه نزدیک‌تر به ایده‌ها</p>
+    </div>
+
+    <article class="featured">
+
+      <div class="featured-visual">
+        <div class="orbit">
+          <span>M</span>
+        </div>
+      </div>
+
+      <div class="featured-content">
+
+        <span class="category">THOUGHTS / ESSAY</span>
+
+        <h3>چرا باید همیشه کنجکاو بمانیم؟</h3>
+
+        <p>
+          شاید مهم‌ترین ویژگی انسان، توانایی پرسیدن
+          سؤال‌هایی باشد که هنوز پاسخی برای آن‌ها نداریم.
+        </p>
+
+        <a href="#articles" class="read-link">
+          مشاهده نوشته‌ها ←
+        </a>
+
+      </div>
+
+    </article>
+
+  </section>
+
+
+  <section id="articles">
+
+    <div class="section-heading">
+      <div>
+        <span class="section-number">02 / ARCHIVE</span>
+        <h2>آرشیو نوشته‌ها</h2>
+      </div>
+      <p>ایده‌هایی برای خواندن و فکر کردن</p>
+    </div>
+
+    <input
+      class="search"
+      id="search"
+      type="search"
+      placeholder="جست‌وجو در میان نوشته‌ها..."
+      aria-label="جست‌وجوی مقاله"
+    >
+
+    <div class="filters">
+      <button class="filter active" data-filter="all">همه</button>
+      <button class="filter" data-filter="science">علم</button>
+      <button class="filter" data-filter="thoughts">اندیشه</button>
+      <button class="filter" data-filter="technology">تکنولوژی</button>
+    </div>
+
+    <div class="articles-grid" id="grid">
+
+      <article class="article" data-category="science">
+
+        <div class="article-top">
+          <span>SCIENCE</span>
+          <span>01 / 2026</span>
+        </div>
+
+        <h3>جهان؛ فراتر از تصور ما</h3>
+
+        <p>
+          درباره عظمت جهان، کهکشان‌ها و پرسش‌هایی
+          که علم هنوز در تلاش برای پاسخ به آن‌هاست.
+        </p>
+
+        <a href="mailto:YOUR_EMAIL@example.com?subject=مقاله%20جهان">
+          درخواست مطالعه بیشتر ←
+        </a>
+
       </article>
 
-      <article class="article">
-        <small>THOUGHTS · 2026</small>
-        <h3>اهمیت کنجکاوی در زندگی</h3>
-        <p>چرا پرسیدن سؤال می‌تواند آغاز مسیر یادگیری باشد؟</p>
+
+      <article class="article" data-category="thoughts">
+
+        <div class="article-top">
+          <span>THOUGHTS</span>
+          <span>02 / 2026</span>
+        </div>
+
+        <h3>قدرت پرسیدن سؤال</h3>
+
+        <p>
+          چگونه یک سؤال ساده می‌تواند مسیر
+          تفکر و یادگیری ما را تغییر دهد؟
+        </p>
+
+        <a href="mailto:YOUR_EMAIL@example.com?subject=مقاله%20پرسش">
+          درخواست مطالعه بیشتر ←
+        </a>
+
       </article>
 
-    </section>
 
-    <section id="about" style="margin-top:70px">
-      <h2>درباره من</h2>
-      <p>به فضای شخصی من برای نوشتن و به اشتراک گذاشتن ایده‌ها خوش آمدید.</p>
-    </section>
+      <article class="article" data-category="technology">
 
-  </main>
+        <div class="article-top">
+          <span>TECHNOLOGY</span>
+          <span>03 / 2026</span>
+        </div>
 
-  <footer>
-    © 2026 Mahan. All rights reserved.
-  </footer>
+        <h3>آینده‌ای که می‌سازیم</h3>
+
+        <p>
+          نگاهی به فناوری‌های نوظهور و تأثیر
+          آن‌ها بر زندگی انسان.
+        </p>
+
+        <a href="mailto:YOUR_EMAIL@example.com?subject=مقاله%20فناوری">
+          درخواست مطالعه بیشتر ←
+        </a>
+
+      </article>
+
+
+      <article class="article" data-category="thoughts">
+
+        <div class="article-top">
+          <span>ESSAY</span>
+          <span>04 / 2026</span>
+        </div>
+
+        <h3>هنر متفاوت فکر کردن</h3>
+
+        <p>
+          درباره اهمیت نگاه مستقل و پیدا کردن
+          راه‌های تازه برای حل مسائل.
+        </p>
+
+        <a href="mailto:YOUR_EMAIL@example.com?subject=مقاله%20تفکر">
+          درخواست مطالعه بیشتر ←
+        </a>
+
+      </article>
+
+    </div>
+
+    <p class="empty" id="empty">
+      نوشته‌ای با این مشخصات پیدا نشد.
+    </p>
+
+  </section>
+
+
+  <section class="about" id="about">
+
+    <div class="about-inner">
+
+      <div>
+
+        <span class="eyebrow">BEHIND THE WORDS</span>
+
+        <h2>درباره این فضا</h2>
+
+        <p>
+          من ماهان هستم. این وب‌سایت فضای شخصی من
+          برای ثبت ایده‌ها، نوشتن درباره موضوعات مورد
+          علاقه‌ام و به اشتراک گذاشتن چیزهایی است
+          که در مسیر یادگیری کشف می‌کنم.
+          <br><br>
+          اینجا قرار است مجموعه‌ای از تفکرات و
+          آموخته‌ها به مرور زمان شکل بگیرد.
+        </p>
+
+      </div>
+
+      <div class="about-symbol">M.</div>
+
+    </div>
+
+  </section>
+
+</div>
+
+</main>
+
+
+<footer>
+  <div class="container footer-inner">
+
+    <a href="#" class="logo">MAHAN<span>.</span></a>
+
+    <p>© 2026 MAHAN — A PERSONAL ARCHIVE</p>
+
+    <a href="#home" class="back-top">بازگشت به بالا ↑</a>
+
+  </div>
+</footer>
+
+
+<script>
+
+const themeBtn = document.getElementById('themeBtn');
+
+themeBtn.addEventListener('click', () => {
+  document.body.classList.toggle('light');
+
+  themeBtn.textContent =
+    document.body.classList.contains('light') ? '☾' : '☼';
+});
+
+
+const filters = document.querySelectorAll('.filter');
+const search = document.getElementById('search');
+const articles = document.querySelectorAll('.article');
+const empty = document.getElementById('empty');
+
+let selected = 'all';
+
+function updateArticles() {
+
+  let visible = 0;
+
+  articles.forEach(article => {
+
+    const category = article.dataset.category;
+    const content = article.innerText.toLowerCase();
+    const query = search.value.trim().toLowerCase();
+
+    const categoryMatch =
+      selected === 'all' || selected === category;
+
+    const searchMatch = content.includes(query);
+
+    const show = categoryMatch && searchMatch;
+
+    article.style.display = show ? 'block' : 'none';
+
+    if (show) visible++;
+
+  });
+
+  empty.style.display = visible ? 'none' : 'block';
+
+}
+
+filters.forEach(button => {
+
+  button.addEventListener('click', () => {
+
+    filters.forEach(item => item.classList.remove('active'));
+
+    button.classList.add('active');
+
+    selected = button.dataset.filter;
+
+    updateArticles();
+
+  });
+
+});
+
+search.addEventListener('input', updateArticles);
+
+</script>
 
 </body>
 </html>
