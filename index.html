@@ -3,862 +3,666 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>MAHAN — Beyond the Ordinary</title>
 
-<meta name="theme-color" content="#101010">
-<meta name="description" content="Mahan's personal archive of ideas, essays and discoveries.">
-
-<title>MAHAN — Personal Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+:root{
+--bg:#080b14;
+--panel:#101624;
+--panel2:#151d2d;
+--text:#f1f2f6;
+--muted:#929bae;
+--gold:#d5b477;
+--line:#263044;
+--blue:#819acb;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:Vazirmatn,sans-serif;
+overflow-x:hidden;
+line-height:1.9;
+}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(1120px,90%);margin:auto}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+.english{direction:ltr;font-family:Arial,sans-serif}
 
-:root {
-  --bg: #101010;
-  --surface: #181818;
-  --surface2: #202020;
-  --text: #f2f0eb;
-  --muted: #92908a;
-  --line: #30302e;
-  --gold: #c9a96e;
-  --gold-light: #e4c58c;
-  --header: rgba(16,16,16,.88);
+/* BACKGROUND */
+
+#stars{
+position:fixed;inset:0;
+width:100%;height:100%;
+z-index:-2;pointer-events:none;
+}
+.ambient{
+position:fixed;
+width:400px;height:400px;
+border-radius:50%;
+background:#536cbd;
+filter:blur(150px);
+opacity:.09;
+top:20%;left:-250px;
+z-index:-1;
+pointer-events:none;
 }
 
-body.light {
-  --bg: #f6f4ef;
-  --surface: #ffffff;
-  --surface2: #eeece6;
-  --text: #24231f;
-  --muted: #77736b;
-  --line: #dedbd3;
-  --gold: #99743c;
-  --gold-light: #745323;
-  --header: rgba(246,244,239,.9);
+/* NAV */
+
+header{
+position:sticky;top:0;z-index:50;
+background:rgba(8,11,20,.86);
+backdrop-filter:blur(20px);
+border-bottom:1px solid var(--line);
 }
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+.nav{
+height:76px;display:flex;
+align-items:center;justify-content:space-between;
 }
-
-html {
-  scroll-behavior: smooth;
+.logo{
+font-family:Arial,sans-serif;
+font-weight:800;letter-spacing:4px;
+font-size:24px;direction:ltr;
 }
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: 'Vazirmatn', Tahoma, sans-serif;
-  line-height: 1.9;
-  transition: background .3s, color .3s;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, input {
-  font: inherit;
-}
-
-.container {
-  width: min(1080px, 90%);
-  margin: auto;
-}
-
-/* NAVIGATION */
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: var(--header);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--line);
-}
-
-.nav {
-  height: 76px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.logo {
-  font-family: Arial, sans-serif;
-  direction: ltr;
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: 3px;
-}
-
-.logo span {
-  color: var(--gold);
-}
-
-.nav-links {
-  display: flex;
-  gap: 32px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.nav-links a:hover {
-  color: var(--gold);
-}
-
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.icon-btn {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--text);
-  border-radius: 50%;
-  width: 39px;
-  height: 39px;
-  cursor: pointer;
+.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:28px;font-size:13px;color:var(--muted)}
+.navlinks a:hover{color:var(--gold)}
+.navbutton{
+border:1px solid var(--line);
+background:var(--panel);
+color:var(--text);
+border-radius:50%;width:40px;height:40px;
 }
 
 /* HERO */
 
-.hero {
-  padding: 115px 0 100px;
-  border-bottom: 1px solid var(--line);
+.hero{
+min-height:690px;
+display:grid;
+grid-template-columns:1.05fr .95fr;
+align-items:center;
+gap:20px;
+padding:80px 0;
+}
+.kicker{
+font-family:Arial,sans-serif;
+font-size:11px;letter-spacing:4px;
+color:var(--gold);direction:ltr;
+}
+.hero h1{
+font-size:clamp(39px,6vw,73px);
+line-height:1.5;
+margin:22px 0;
+font-weight:700;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);max-width:500px;font-size:15px}
+.hero-actions{display:flex;gap:13px;margin-top:35px;flex-wrap:wrap}
+.btn{
+padding:12px 24px;
+border:1px solid var(--gold);
+background:var(--gold);
+color:#10121a;
+font-size:13px;font-weight:700;
+border-radius:3px;
+}
+.btn.outline{background:transparent;color:var(--gold)}
+.btn:hover{transform:translateY(-3px)}
+.hero-meta{
+display:flex;gap:25px;margin-top:55px;
+color:var(--muted);font-size:11px;
 }
 
-.eyebrow {
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 3px;
-  direction: ltr;
-  display: inline-block;
+/* 3D PLANET */
+
+.planet-area{
+height:460px;
+display:flex;align-items:center;
+justify-content:center;
+position:relative;
+perspective:1000px;
+}
+.planet-system{
+width:290px;height:290px;
+position:relative;
+transform-style:preserve-3d;
+will-change:transform;
+}
+.planet{
+position:absolute;inset:55px;
+border-radius:50%;
+background:
+radial-gradient(circle at 30% 27%,#d9c49c 0%,#9a8057 13%,#454c67 40%,#171e31 72%,#070b16 100%);
+box-shadow:
+inset -30px -20px 45px #030610,
+inset 10px 8px 25px #e8d5ac44,
+0 0 70px #819acb22;
+}
+.planet::after{
+content:"";
+position:absolute;inset:0;border-radius:50%;
+background:repeating-linear-gradient(20deg,transparent 0 15px,#ffffff08 16px 17px);
+}
+.orbit{
+position:absolute;
+width:360px;height:120px;
+border:1px solid #d5b47788;
+border-radius:50%;
+top:85px;left:-35px;
+transform:rotate(-25deg);
+}
+.orbit.two{
+width:330px;height:100px;
+top:95px;left:-20px;
+transform:rotate(55deg);
+border-color:#829acb77;
+}
+.orbit-dot{
+position:absolute;
+width:10px;height:10px;
+border-radius:50%;background:var(--gold);
+top:42px;left:40px;
+box-shadow:0 0 20px var(--gold);
+}
+.planet-caption{
+position:absolute;bottom:0;
+font-family:Arial,sans-serif;
+font-size:10px;letter-spacing:4px;
+color:var(--muted);
+direction:ltr;
 }
 
-.hero h1 {
-  font-size: clamp(38px, 7vw, 76px);
-  line-height: 1.45;
-  font-weight: 700;
-  margin: 20px 0;
-  max-width: 800px;
+/* GENERAL */
+
+.section{padding:100px 0;border-top:1px solid var(--line)}
+.section-head{
+display:flex;justify-content:space-between;
+align-items:end;margin-bottom:35px;gap:20px;
+}
+.section-head h2{font-size:29px}
+.number{color:var(--gold);font:12px Arial;letter-spacing:3px;direction:ltr}
+.section-head p{font-size:12px;color:var(--muted)}
+
+/* ARTICLE CARDS */
+
+.tools{
+display:flex;gap:12px;flex-wrap:wrap;margin-bottom:25px;
+}
+.search{
+flex:1;min-width:180px;
+padding:12px 16px;
+background:var(--panel);
+border:1px solid var(--line);
+color:var(--text);outline:none;
+}
+.search:focus{border-color:var(--gold)}
+.filter{
+padding:9px 16px;
+border:1px solid var(--line);
+background:var(--panel);
+color:var(--muted);
+font-size:12px;
+}
+.filter.active{background:var(--gold);color:#111;border-color:var(--gold)}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:18px;
+}
+.card{
+background:var(--panel);
+border:1px solid var(--line);
+overflow:hidden;
+cursor:pointer;
+transition:.3s;
+}
+.card:hover{
+transform:translateY(-6px);
+border-color:var(--gold);
+}
+.card-art{
+height:190px;
+position:relative;
+overflow:hidden;
+display:flex;align-items:center;justify-content:center;
+background:radial-gradient(circle,#303b59,#101624 70%);
+}
+.card-art .symbol{
+font:80px Georgia,serif;
+color:#d5b477;
+text-shadow:0 0 40px #d5b47766;
+}
+.card-art.galaxy{background:radial-gradient(ellipse,#76588c,#242c52 40%,#0a1021 75%)}
+.card-art.blackhole{background:radial-gradient(circle,#03040a 0 15%,#a78bba 16% 18%,#43335d 23%,#111627 50%)}
+.card-art.time{background:radial-gradient(circle,#786044,#252b40 50%,#101624)}
+.card-art.quantum{background:radial-gradient(circle,#214a63,#16253b 50%,#101624)}
+.card-content{padding:25px}
+.card-category{font-size:10px;color:var(--gold);letter-spacing:2px;direction:ltr;font-family:Arial}
+.card h3{font-size:20px;margin:12px 0}
+.card p{font-size:13px;color:var(--muted)}
+.card-bottom{
+display:flex;justify-content:space-between;
+align-items:center;margin-top:22px;
+font-size:11px;color:var(--muted);
+}
+.card-bottom span:last-child{color:var(--gold)}
+.empty{display:none;padding:30px;color:var(--muted)}
+
+/* ARTICLE READER */
+
+#reader{
+display:none;
+min-height:100vh;
+background:var(--bg);
+padding:45px 0 100px;
+}
+.reader-top{
+display:flex;justify-content:space-between;
+align-items:center;border-bottom:1px solid var(--line);
+padding-bottom:25px;margin-bottom:55px;
+}
+.back{
+border:1px solid var(--line);
+background:var(--panel);color:var(--text);
+padding:9px 17px;
+}
+.reader-layout{
+display:grid;
+grid-template-columns:1fr 230px;
+gap:55px;
+}
+.reader-main h1{
+font-size:clamp(32px,5vw,55px);
+line-height:1.6;margin:20px 0;
+}
+.reader-lead{font-size:17px;color:var(--muted);margin-bottom:40px}
+.reader-main h2{font-size:25px;margin:45px 0 15px;color:var(--gold)}
+.reader-main p{font-size:15px;color:#c2c8d3;line-height:2.5;margin-bottom:20px}
+.reader-main blockquote{
+border-right:3px solid var(--gold);
+padding:20px;background:var(--panel);
+margin:30px 0;color:var(--gold);
+font-size:17px;
+}
+.reader-main .article-image{
+height:240px;
+background:radial-gradient(circle,#536cbd,#121a2d);
+display:flex;align-items:center;justify-content:center;
+font:90px Georgia;color:var(--gold);
+margin:35px 0;
+}
+.toc{
+position:sticky;top:110px;
+background:var(--panel);
+border:1px solid var(--line);
+padding:22px;height:max-content;
+}
+.toc h3{font-size:15px;margin-bottom:15px}
+.toc a{display:block;font-size:12px;color:var(--muted);margin:12px 0}
+.toc a:hover{color:var(--gold)}
+.progress{
+position:fixed;top:0;right:0;height:3px;
+background:var(--gold);width:0;z-index:100;
 }
 
-.hero h1 span {
-  color: var(--gold);
+/* PROFILE */
+
+.profile{
+background:var(--panel);
+border:1px solid var(--line);
+padding:45px;
+display:grid;
+grid-template-columns:170px 1fr;
+gap:35px;
+align-items:center;
 }
-
-.hero-description {
-  color: var(--muted);
-  font-size: 15px;
-  max-width: 540px;
+.avatar{
+width:150px;height:150px;
+border-radius:50%;
+border:1px solid var(--gold);
+display:flex;align-items:center;justify-content:center;
+font:65px Georgia;color:var(--gold);
+background:radial-gradient(circle,#34405a,#101624);
+box-shadow:0 0 50px #d5b47713;
 }
-
-.hero-bottom {
-  margin-top: 55px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.primary-btn {
-  background: var(--gold);
-  color: #15120d;
-  padding: 12px 23px;
-  border-radius: 3px;
-  font-size: 13px;
-  font-weight: 700;
-  display: inline-block;
-  transition: .2s;
-}
-
-.primary-btn:hover {
-  background: var(--gold-light);
-  transform: translateY(-3px);
-}
-
-.hero-note {
-  font-family: Arial, sans-serif;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 2px;
-  direction: ltr;
-}
-
-/* SECTION */
-
-section {
-  padding: 85px 0;
-}
-
-.section-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  margin-bottom: 35px;
-}
-
-.section-heading h2 {
-  font-size: 28px;
-}
-
-.section-heading p {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.section-number {
-  color: var(--gold);
-  font-family: Arial, sans-serif;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-/* FEATURED */
-
-.featured {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  min-height: 310px;
-  overflow: hidden;
-}
-
-.featured-visual {
-  background:
-    radial-gradient(circle at 50% 45%, #5c482c 0%, #282119 25%, #171615 70%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 300px;
-  position: relative;
-}
-
-.featured-visual::after {
-  content: 'IDEAS / 001';
-  position: absolute;
-  bottom: 20px;
-  left: 22px;
-  font-family: Arial;
-  color: #b5a184;
-  font-size: 11px;
-  letter-spacing: 3px;
-}
-
-.orbit {
-  width: 155px;
-  height: 155px;
-  border: 1px solid rgba(228,197,140,.6);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.orbit::before {
-  content: '';
-  position: absolute;
-  width: 210px;
-  height: 75px;
-  border: 1px solid rgba(228,197,140,.4);
-  border-radius: 50%;
-  transform: rotate(-35deg);
-}
-
-.orbit span {
-  color: #e4c58c;
-  font-family: Georgia, serif;
-  font-size: 48px;
-}
-
-.featured-content {
-  padding: 40px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.category {
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 2px;
-}
-
-.featured-content h3 {
-  font-size: 25px;
-  margin: 15px 0;
-}
-
-.featured-content p {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.read-link {
-  margin-top: 25px;
-  color: var(--gold);
-  font-size: 13px;
-  display: inline-block;
-}
-
-/* ARTICLES */
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 25px;
-}
-
-.filter {
-  border: 1px solid var(--line);
-  background: transparent;
-  color: var(--muted);
-  padding: 7px 17px;
-  border-radius: 30px;
-  cursor: pointer;
-  font-size: 12px;
-}
-
-.filter.active,
-.filter:hover {
-  background: var(--gold);
-  color: #15120d;
-  border-color: var(--gold);
-}
-
-.search {
-  width: 100%;
-  padding: 13px 18px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--text);
-  outline: none;
-  margin-bottom: 28px;
-  border-radius: 4px;
-}
-
-.search:focus {
-  border-color: var(--gold);
-}
-
-.articles-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-}
-
-.article {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  padding: 28px;
-  transition: .25s;
-}
-
-.article:hover {
-  border-color: var(--gold);
-  transform: translateY(-4px);
-}
-
-.article-top {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.article h3 {
-  font-size: 19px;
-  margin: 22px 0 10px;
-}
-
-.article p {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.article a {
-  display: inline-block;
-  margin-top: 20px;
-  color: var(--gold);
-  font-size: 12px;
-}
-
-.empty {
-  display: none;
-  color: var(--muted);
-  padding: 30px 0;
-}
-
-/* ABOUT */
-
-.about {
-  background: var(--surface);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.about-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
-  align-items: center;
-}
-
-.about h2 {
-  font-size: 35px;
-  margin: 15px 0;
-}
-
-.about p {
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.about-symbol {
-  font-family: Georgia, serif;
-  font-size: 130px;
-  color: var(--gold);
-  text-align: center;
-  opacity: .8;
+.profile h3{font-size:28px;margin:8px 0}
+.profile p{color:var(--muted);font-size:14px;max-width:650px}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.tag{
+border:1px solid var(--line);
+padding:5px 12px;
+color:var(--gold);font-size:11px;
 }
 
 /* FOOTER */
 
-footer {
-  padding: 45px 0;
+footer{border-top:1px solid var(--line);padding:40px 0}
+.footer{
+display:flex;justify-content:space-between;
+align-items:center;gap:20px;flex-wrap:wrap;
 }
+.footer p{font-size:11px;color:var(--muted)}
 
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:760px){
+.navlinks{gap:12px;font-size:11px}
+.logo{font-size:19px;letter-spacing:2px}
+.hero{grid-template-columns:1fr;padding:65px 0;gap:0}
+.hero h1{font-size:43px}
+.planet-area{height:360px;transform:scale(.85)}
+.grid{grid-template-columns:1fr}
+.section{padding:65px 0}
+.section-head{align-items:start;flex-direction:column}
+.profile{grid-template-columns:1fr;padding:28px}
+.avatar{width:110px;height:110px;font-size:48px}
+.reader-layout{grid-template-columns:1fr}
+.toc{position:static;order:-1}
+.reader-main p{font-size:14px}
 }
-
-.footer-inner p {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.back-top {
-  color: var(--gold);
-  font-size: 12px;
-}
-
-/* ANIMATION */
-
-.reveal {
-  animation: appear .8s both;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* MOBILE */
-
-@media(max-width:700px) {
-  .nav {
-    height: 65px;
-  }
-
-  .nav-links {
-    gap: 13px;
-    font-size: 11px;
-  }
-
-  .logo {
-    font-size: 19px;
-  }
-
-  .hero {
-    padding: 85px 0 65px;
-  }
-
-  .hero-bottom {
-    align-items: start;
-    gap: 20px;
-    flex-direction: column;
-  }
-
-  .featured {
-    grid-template-columns: 1fr;
-  }
-
-  .featured-visual {
-    min-height: 230px;
-  }
-
-  .featured-content {
-    padding: 25px;
-  }
-
-  .articles-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .about-inner {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .about-symbol {
-    font-size: 85px;
-  }
-
-  .section-heading h2 {
-    font-size: 23px;
-  }
-
-  section {
-    padding: 60px 0;
-  }
-
-  .footer-inner {
-    gap: 15px;
-    flex-direction: column;
-    align-items: start;
-  }
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 </style>
 </head>
 
 <body>
 
+<canvas id="stars"></canvas>
+<div class="ambient"></div>
+<div class="progress" id="progress"></div>
+
 <header>
-  <div class="container nav">
-
-    <a href="#" class="logo">MAHAN<span>.</span></a>
-
-    <nav class="nav-links">
-      <a href="#home">خانه</a>
-      <a href="#articles">نوشته‌ها</a>
-      <a href="#about">درباره من</a>
-    </nav>
-
-    <div class="nav-actions">
-      <button class="icon-btn" id="themeBtn" aria-label="تغییر تم">☼</button>
-    </div>
-
-  </div>
+<div class="container nav">
+<a class="logo" href="#" onclick="home()">MAHAN<span>.</span></a>
+<nav class="navlinks">
+<a href="#" onclick="home()">خانه</a>
+<a href="#articles" onclick="home()">مقالات</a>
+<a href="#profile" onclick="home()">درباره من</a>
+</nav>
+<button class="navbutton" id="theme" aria-label="تغییر حالت">☼</button>
+</div>
 </header>
 
-<main>
+<main id="homePage">
 
 <div class="container">
 
-  <section class="hero reveal" id="home">
-
-    <span class="eyebrow">A PERSONAL SPACE FOR IDEAS</span>
-
-    <h1>
-      جایی برای<br>
-      <span>اندیشیدن، نوشتن</span><br>
-      و کشف کردن.
-    </h1>
-
-    <p class="hero-description">
-      اینجا آرشیوی از افکار، نوشته‌ها و ایده‌هایی است
-      که ارزش ماندن و دوباره خواندن دارند.
-    </p>
-
-    <div class="hero-bottom">
-
-      <a href="#articles" class="primary-btn">
-        کشف نوشته‌ها ←
-      </a>
-
-      <span class="hero-note">THINK · WRITE · DISCOVER</span>
-
-    </div>
-
-  </section>
-
-
-  <section>
-
-    <div class="section-heading">
-      <div>
-        <span class="section-number">01 / SELECTED</span>
-        <h2>نوشته منتخب</h2>
-      </div>
-      <p>یک نگاه نزدیک‌تر به ایده‌ها</p>
-    </div>
-
-    <article class="featured">
-
-      <div class="featured-visual">
-        <div class="orbit">
-          <span>M</span>
-        </div>
-      </div>
-
-      <div class="featured-content">
-
-        <span class="category">THOUGHTS / ESSAY</span>
-
-        <h3>چرا باید همیشه کنجکاو بمانیم؟</h3>
-
-        <p>
-          شاید مهم‌ترین ویژگی انسان، توانایی پرسیدن
-          سؤال‌هایی باشد که هنوز پاسخی برای آن‌ها نداریم.
-        </p>
-
-        <a href="#articles" class="read-link">
-          مشاهده نوشته‌ها ←
-        </a>
-
-      </div>
-
-    </article>
-
-  </section>
-
-
-  <section id="articles">
-
-    <div class="section-heading">
-      <div>
-        <span class="section-number">02 / ARCHIVE</span>
-        <h2>آرشیو نوشته‌ها</h2>
-      </div>
-      <p>ایده‌هایی برای خواندن و فکر کردن</p>
-    </div>
-
-    <input
-      class="search"
-      id="search"
-      type="search"
-      placeholder="جست‌وجو در میان نوشته‌ها..."
-      aria-label="جست‌وجوی مقاله"
-    >
-
-    <div class="filters">
-      <button class="filter active" data-filter="all">همه</button>
-      <button class="filter" data-filter="science">علم</button>
-      <button class="filter" data-filter="thoughts">اندیشه</button>
-      <button class="filter" data-filter="technology">تکنولوژی</button>
-    </div>
-
-    <div class="articles-grid" id="grid">
-
-      <article class="article" data-category="science">
-
-        <div class="article-top">
-          <span>SCIENCE</span>
-          <span>01 / 2026</span>
-        </div>
-
-        <h3>جهان؛ فراتر از تصور ما</h3>
-
-        <p>
-          درباره عظمت جهان، کهکشان‌ها و پرسش‌هایی
-          که علم هنوز در تلاش برای پاسخ به آن‌هاست.
-        </p>
-
-        <a href="mailto:YOUR_EMAIL@example.com?subject=مقاله%20جهان">
-          درخواست مطالعه بیشتر ←
-        </a>
-
-      </article>
-
-
-      <article class="article" data-category="thoughts">
-
-        <div class="article-top">
-          <span>THOUGHTS</span>
-          <span>02 / 2026</span>
-        </div>
-
-        <h3>قدرت پرسیدن سؤال</h3>
-
-        <p>
-          چگونه یک سؤال ساده می‌تواند مسیر
-          تفکر و یادگیری ما را تغییر دهد؟
-        </p>
-
-        <a href="mailto:YOUR_EMAIL@example.com?subject=مقاله%20پرسش">
-          درخواست مطالعه بیشتر ←
-        </a>
-
-      </article>
-
-
-      <article class="article" data-category="technology">
-
-        <div class="article-top">
-          <span>TECHNOLOGY</span>
-          <span>03 / 2026</span>
-        </div>
-
-        <h3>آینده‌ای که می‌سازیم</h3>
-
-        <p>
-          نگاهی به فناوری‌های نوظهور و تأثیر
-          آن‌ها بر زندگی انسان.
-        </p>
-
-        <a href="mailto:YOUR_EMAIL@example.com?subject=مقاله%20فناوری">
-          درخواست مطالعه بیشتر ←
-        </a>
-
-      </article>
-
-
-      <article class="article" data-category="thoughts">
-
-        <div class="article-top">
-          <span>ESSAY</span>
-          <span>04 / 2026</span>
-        </div>
-
-        <h3>هنر متفاوت فکر کردن</h3>
-
-        <p>
-          درباره اهمیت نگاه مستقل و پیدا کردن
-          راه‌های تازه برای حل مسائل.
-        </p>
-
-        <a href="mailto:YOUR_EMAIL@example.com?subject=مقاله%20تفکر">
-          درخواست مطالعه بیشتر ←
-        </a>
-
-      </article>
-
-    </div>
-
-    <p class="empty" id="empty">
-      نوشته‌ای با این مشخصات پیدا نشد.
-    </p>
-
-  </section>
-
-
-  <section class="about" id="about">
-
-    <div class="about-inner">
-
-      <div>
-
-        <span class="eyebrow">BEHIND THE WORDS</span>
-
-        <h2>درباره این فضا</h2>
-
-        <p>
-          من ماهان هستم. این وب‌سایت فضای شخصی من
-          برای ثبت ایده‌ها، نوشتن درباره موضوعات مورد
-          علاقه‌ام و به اشتراک گذاشتن چیزهایی است
-          که در مسیر یادگیری کشف می‌کنم.
-          <br><br>
-          اینجا قرار است مجموعه‌ای از تفکرات و
-          آموخته‌ها به مرور زمان شکل بگیرد.
-        </p>
-
-      </div>
-
-      <div class="about-symbol">M.</div>
-
-    </div>
-
-  </section>
-
+<section class="hero">
+<div class="reveal">
+<span class="kicker">A PERSONAL SCIENTIFIC JOURNAL</span>
+<h1>
+فراتر از<br>
+آنچه <span>می‌دانیم.</span>
+</h1>
+<p>
+سفری میان کهکشان‌ها، سیاه‌چاله‌ها،
+زمان و واقعیت کوانتومی؛
+جایی برای کنجکاوی، اندیشیدن و کشف ناشناخته‌ها.
+</p>
+<div class="hero-actions">
+<a class="btn" href="#articles">ورود به آرشیو مقالات ←</a>
+<a class="btn outline" href="#profile">درباره نویسنده</a>
+</div>
+<div class="hero-meta">
+<span>SCIENCE & PHYSICS</span>
+<span>IDEAS & DISCOVERIES</span>
+</div>
 </div>
 
+<div class="planet-area">
+<div class="planet-system" id="planet">
+<div class="orbit"><span class="orbit-dot"></span></div>
+<div class="orbit two"></div>
+<div class="planet"></div>
+</div>
+<div class="planet-caption">EXPLORING THE UNKNOWN</div>
+</div>
+</section>
+
+<section class="section" id="articles">
+<div class="section-head reveal">
+<div>
+<span class="number">01 / KNOWLEDGE ARCHIVE</span>
+<h2>آرشیو مقالات</h2>
+</div>
+<p>چهار سفر به دنیای ناشناخته‌ها</p>
+</div>
+
+<div class="tools reveal">
+<input class="search" id="search" placeholder="جست‌وجوی مقاله..." aria-label="جست‌وجو">
+<button class="filter active" data-filter="all">همه</button>
+<button class="filter" data-filter="space">فضا</button>
+<button class="filter" data-filter="physics">فیزیک</button>
+</div>
+
+<div class="grid" id="grid">
+
+<article class="card reveal" data-category="space" onclick="openArticle(0)">
+<div class="card-art galaxy"><span class="symbol">✧</span></div>
+<div class="card-content">
+<span class="card-category">ASTRONOMY / 01</span>
+<h3>معماری شگفت‌انگیز کهکشان‌ها</h3>
+<p>از میلیاردها ستاره تا ساختارهای عظیم کیهانی؛ کهکشان‌ها چگونه شکل می‌گیرند؟</p>
+<div class="card-bottom"><span>۸ دقیقه مطالعه</span><span>مطالعه مقاله ←</span></div>
+</div>
+</article>
+
+<article class="card reveal" data-category="space" onclick="openArticle(1)">
+<div class="card-art blackhole"><span class="symbol">◉</span></div>
+<div class="card-content">
+<span class="card-category">ASTROPHYSICS / 02</span>
+<h3>سیاه‌چاله؛ مرز ناشناخته فضا و زمان</h3>
+<p>درون یکی از عجیب‌ترین پیش‌بینی‌های نظریه نسبیت چه اتفاقی می‌افتد؟</p>
+<div class="card-bottom"><span>۱۰ دقیقه مطالعه</span><span>مطالعه مقاله ←</span></div>
+</div>
+</article>
+
+<article class="card reveal" data-category="physics" onclick="openArticle(2)">
+<div class="card-art time"><span class="symbol">⌛</span></div>
+<div class="card-content">
+<span class="card-category">RELATIVITY / 03</span>
+<h3>آیا زمان برای همه یکسان می‌گذرد؟</h3>
+<p>از نسبیت اینشتین تا اتساع زمان؛ چرا ساعت‌ها همیشه با یک سرعت حرکت نمی‌کنند؟</p>
+<div class="card-bottom"><span>۹ دقیقه مطالعه</span><span>مطالعه مقاله ←</span></div>
+</div>
+</article>
+
+<article class="card reveal" data-category="physics" onclick="openArticle(3)">
+<div class="card-art quantum"><span class="symbol">∞</span></div>
+<div class="card-content">
+<span class="card-category">QUANTUM / 04</span>
+<h3>جهان کوانتومی؛ واقعیت در مقیاس کوچک</h3>
+<p>برهم‌نهی، احتمال و درهم‌تنیدگی؛ چرا جهان ذرات با تجربه روزمره ما متفاوت است؟</p>
+<div class="card-bottom"><span>۱۱ دقیقه مطالعه</span><span>مطالعه مقاله ←</span></div>
+</div>
+</article>
+
+</div>
+<p class="empty" id="empty">مقاله‌ای پیدا نشد.</p>
+</section>
+
+<section class="section" id="profile">
+<div class="section-head reveal">
+<div>
+<span class="number">02 / THE AUTHOR</span>
+<h2>درباره نویسنده</h2>
+</div>
+<p>کمی درباره این فضای شخصی</p>
+</div>
+
+<div class="profile reveal">
+<div class="avatar">M.</div>
+<div>
+<span class="kicker">INDEPENDENT LEARNER</span>
+<h3>ماهان</h3>
+<p>
+به این فضا خوش آمدید. این وب‌سایت یک آرشیو شخصی
+برای ثبت ایده‌ها، مطالعه علمی و نوشتن درباره
+موضوعاتی است که پرسش‌های تازه‌ای در ذهن ایجاد می‌کنند.
+تمرکز اصلی این نوشته‌ها بر شناخت جهان، فیزیک،
+فناوری و جست‌وجوی پاسخ برای پرسش‌های دشوار است.
+</p>
+<div class="tags">
+<span class="tag">Astronomy</span>
+<span class="tag">Physics</span>
+<span class="tag">Technology</span>
+<span class="tag">Philosophy</span>
+<span class="tag">Learning</span>
+</div>
+</div>
+</div>
+</section>
+
+</div>
 </main>
 
+<!-- INDEPENDENT ARTICLE READER -->
+
+<main id="reader">
+<div class="container">
+<div class="reader-top">
+<a class="logo" href="#" onclick="home()">MAHAN<span>.</span></a>
+<button class="back" onclick="home()">← بازگشت به آرشیو</button>
+</div>
+<div id="articleBody"></div>
+</div>
+</main>
 
 <footer>
-  <div class="container footer-inner">
-
-    <a href="#" class="logo">MAHAN<span>.</span></a>
-
-    <p>© 2026 MAHAN — A PERSONAL ARCHIVE</p>
-
-    <a href="#home" class="back-top">بازگشت به بالا ↑</a>
-
-  </div>
+<div class="container footer">
+<a class="logo" href="#">MAHAN<span>.</span></a>
+<p>© 2026 MAHAN — A PERSONAL SCIENTIFIC JOURNAL</p>
+<p class="english">THINK · EXPLORE · DISCOVER</p>
+</div>
 </footer>
-
 
 <script>
 
-const themeBtn = document.getElementById('themeBtn');
+/* ARTICLE DATABASE */
 
-themeBtn.addEventListener('click', () => {
-  document.body.classList.toggle('light');
+const articles = [
 
-  themeBtn.textContent =
-    document.body.classList.contains('light') ? '☾' : '☼';
-});
+{
+category:"ASTRONOMY",
+title:"معماری شگفت‌انگیز کهکشان‌ها",
+lead:"کهکشان‌ها تنها مجموعه‌ای تصادفی از ستاره‌ها نیستند؛ آن‌ها ساختارهایی عظیم، پویا و پیچیده‌اند که تاریخ کیهان را در خود نگه داشته‌اند.",
+symbol:"✧",
+sections:[
+["کهکشان چیست؟",`
+کهکشان مجموعه‌ای بسیار بزرگ از ستارگان، گاز، غبار کیهانی و ماده تاریک است که به کمک گرانش در کنار یکدیگر قرار گرفته‌اند. تعداد ستارگان یک کهکشان می‌تواند از میلیون‌ها تا صدها میلیارد یا حتی بیشتر باشد.
 
+خورشید ما نیز یکی از صدها میلیارد ستاره کهکشان راه شیری است. این موضوع نشان می‌دهد که منظومه شمسی تنها بخش بسیار کوچکی از یک ساختار کیهانی عظیم است.
+`],
+["انواع ساختارهای کهکشانی",`
+کهکشان‌ها از نظر شکل ظاهری دسته‌بندی‌های مختلفی دارند. کهکشان‌های مارپیچی دارای بازوهایی هستند که از ناحیه مرکزی آن‌ها امتداد پیدا می‌کنند. کهکشان‌های بیضوی ظاهری گرد یا کشیده دارند و معمولاً گاز و غبار کمتری برای تشکیل ستاره‌های تازه در آن‌ها دیده می‌شود.
 
-const filters = document.querySelectorAll('.filter');
-const search = document.getElementById('search');
-const articles = document.querySelectorAll('.article');
-const empty = document.getElementById('empty');
+گروه دیگری نیز کهکشان‌های نامنظم هستند؛ ساختارهایی که شکل هندسی مشخصی ندارند و ممکن است در نتیجه برهم‌کنش‌های گرانشی شکل گرفته باشند.
+`],
+["نقش ماده تاریک",`
+یکی از رازهای بزرگ اخترشناسی این است که ماده قابل مشاهده به‌تنهایی نمی‌تواند تمام اثرهای گرانشی اندازه‌گیری‌شده در کهکشان‌ها را توضیح دهد.
 
-let selected = 'all';
+به همین دلیل دانشمندان وجود ماده تاریک را مطرح کرده‌اند؛ ماده‌ای که نور را به شکل معمول گسیل یا جذب نمی‌کند، اما آثار گرانشی آن قابل بررسی است.
 
-function updateArticles() {
+ماده تاریک یکی از بخش‌های مهم مدل کنونی ما از ساختار کیهان محسوب می‌شود.
+`],
+["آینده کهکشان‌ها",`
+کهکشان‌ها در طول زمان ثابت نمی‌مانند. آن‌ها با یکدیگر برهم‌کنش دارند، گاهی با هم ادغام می‌شوند و ساختارهای تازه‌ای می‌سازند.
 
-  let visible = 0;
+کهکشان راه شیری و آندرومدا نیز در حال نزدیک شدن به یکدیگر هستند. مدل‌های کنونی برخورد و ادغام احتمالی آن‌ها را در آینده‌ای بسیار دور پیش‌بینی می‌کنند.
+`]
+],
+quote:"وقتی به یک کهکشان نگاه می‌کنیم، در واقع به بخشی از تاریخ بسیار طولانی جهان نگاه می‌کنیم."
+},
 
-  articles.forEach(article => {
+{
+category:"BLACK HOLES",
+title:"سیاه‌چاله؛ مرز ناشناخته فضا و زمان",
+lead:"سیاه‌چاله‌ها از عجیب‌ترین اجرام پیش‌بینی‌شده توسط نسبیت عام هستند؛ مناطقی که گرانش در آن‌ها چنان شدید است که حتی نور نیز نمی‌تواند از افق رویداد فرار کند.",
+symbol:"◉",
+sections:[
+["سیاه‌چاله چگونه به وجود می‌آید؟",`
+برخی سیاه‌چاله‌ها در پایان عمر ستارگان بسیار پرجرم شکل می‌گیرند. وقتی سوخت هسته‌ای ستاره به پایان می‌رسد، فشار رو به بیرون دیگر نمی‌تواند در برابر گرانش مقاومت کند.
 
-    const category = article.dataset.category;
-    const content = article.innerText.toLowerCase();
-    const query = search.value.trim().toLowerCase();
+در شرایط مناسب، هسته ستاره فرو می‌ریزد و جسمی با میدان گرانشی بسیار شدید شکل می‌گیرد.
 
-    const categoryMatch =
-      selected === 'all' || selected === category;
+البته همه سیاه‌چاله‌ها از یک مسیر به وجود نمی‌آیند؛ سیاه‌چاله‌های کلان‌جرم موجود در مرکز بسیاری از کهکشان‌ها تاریخچه پیچیده‌تری دارند.
+`],
+["افق رویداد چیست؟",`
+افق رویداد مرزی ریاضی است که پس از عبور از آن، هیچ مسیر آینده‌ای به بیرون از سیاه‌چاله منتهی نمی‌شود.
 
-    const searchMatch = content.includes(query);
+این مرز را نباید با یک سطح جامد اشتباه گرفت. برای یک ناظر دوردست، رفتار نور و اطلاعات دریافتی از نزدیکی افق رویداد بسیار متفاوت از تجربه ناظر سقوط‌کننده است.
+`],
+["فضا و زمان در نزدیکی سیاه‌چاله",`
+طبق نسبیت عام، جرم و انرژی هندسه فضا-زمان را تغییر می‌دهند. هرچه میدان گرانشی شدیدتر باشد، تفاوت نرخ گذر زمان میان مکان‌های مختلف می‌تواند بیشتر شود.
 
-    const show = categoryMatch && searchMatch;
+در نتیجه ساعت نزدیک یک سیاه‌چاله، نسبت به ساعت ناظری دور از آن، می‌تواند آهسته‌تر کار کند.
 
-    article.style.display = show ? 'block' : 'none';
+این پدیده به اتساع زمان گرانشی معروف است.
+`],
+["آیا سیاه‌چاله‌ها همه‌چیز را می‌بلعند؟",`
+خیر. سیاه‌چاله‌ها مانند جاروبرقی‌های کیهانی نیستند که از فاصله‌های دور همه‌چیز را به داخل بکشند.
 
-    if (show) visible++;
+اگر جرمی با جرم خورشید به سیاه‌چاله‌ای با همان جرم تبدیل می‌شد، اثر گرانشی آن در فاصله‌های دور، در تقریب کلاسیک، تغییر نمی‌کرد.
 
-  });
+خطر اصلی نزدیک شدن بیش از اندازه به ناحیه‌ای است که امکان بازگشت از آن وجود ندارد.
+`]
+],
+quote:"سیاه‌چاله‌ها فقط اجرام عجیب نیستند؛ آن‌ها آزمایشگاه‌های طبیعی برای فهم گرانش هستند."
+},
 
-  empty.style.display = visible ? 'none' : 'block';
+{
+category:"RELATIVITY",
+title:"آیا زمان برای همه یکسان می‌گذرد؟",
+lead:"در فیزیک نیوتنی، زمان چیزی جهانی و یکسان به نظر می‌رسید؛ اما اینشتین نشان داد که اندازه‌گیری زمان به حرکت و میدان گرانشی وابسته است.",
+symbol:"⌛",
+sections:[
+["تصور قدیمی از زمان",`
+در فیزیک کلاسیک، معمولاً فرض می‌شد که زمان برای همه ناظران با آهنگی یکسان می‌گذرد. اگر دو ساعت دقیق را در دو مکان مختلف قرار می‌دادیم، انتظار داشتیم پس از مدتی همچنان زمان یکسانی نشان دهند.
 
-}
+اما آزمایش‌ها و نظریه نسبیت نشان دادند که این تصور کامل نیست.
+`],
+["اتساع زمان ناشی از سرعت",`
+در نسبیت خاص، ساعت یک ناظر متحرک نسبت به ناظر دیگری که حرکت نسبی او را اندازه‌گیری می‌کند، زمان کمتری را میان دو رویداد مشخص ثبت می‌کند.
 
-filters.forEach(button => {
+هرچه سرعت نسبی به سرعت نور نزدیک‌تر شود، این اثر برجسته‌تر می‌شود.
 
-  button.addEventListener('click', () => {
+این پدیده صرفاً یک خطای ساعت یا مشکل مکانیکی نیست؛ بخشی از ساختار فضا-زمان است.
+`],
+["اتساع زمان گرانشی",`
+گرانش نیز بر نرخ گذر زمان اثر می‌گذارد. در مقایسه میان دو ساعت ساکن در میدان گرانشی، ساعتی که در ارتفاع بالاتری قرار دارد معمولاً سریع‌تر از ساعت نزدیک‌تر به جرم بزرگ حرکت می‌کند.
 
-    filters.forEach(item => item.classList.remove('active'));
+این اثر در سامانه‌های ماهواره‌ای نیز اهمیت عملی دارد. برای عملکرد دقیق سامانه GPS باید اثرهای نسبیتی در محاسبات زمانی لحاظ شوند.
+`],
+["آیا می‌توان به آینده سفر کرد؟",`
+از دیدگاه نسبیت، تفاوت در زمان تجربه‌شده توسط دو مسیر حرکتی متفاوت می‌تواند باعث شود دو نفر هنگام دوباره ملاقات کردن، زمان‌های متفاوتی را تجربه کرده باشند.
 
-    button.classList.add('active');
+این موضوع به نوعی سفر یک‌طرفه به آینده شباهت دارد، اما به معنای امکان دلخواه بازگشت به گذشته نیست.
 
-    selected = button.dataset.filter;
+آزمایش‌های ساعت‌های اتمی و ذرات پرسرعت شواهد تجربی این اثرها را تأیید می‌کنند.
+`]
+],
+quote:"زمان در فیزیک مدرن، یک پس‌زمینه ثابت و جدا از جهان نیست."
+},
 
-    updateArticles();
+{
+category:"QUANTUM PHYSICS",
+title:"جهان کوانتومی؛ واقعیت در مقیاس کوچک",
+lead:"در مقیاس اتمی، طبیعت رفتاری نشان می‌دهد که با شهود روزمره ما تفاوت دارد؛ احتمالات، برهم‌نهی و درهم‌تنیدگی بخش‌هایی از این جهان هستند.",
+symbol:"∞",
+sections:[
+["چرا به فیزیک کوانتومی نیاز داریم؟",`
+فیزیک کلاسیک برای توضیح بسیاری از پدیده‌های روزمره بسیار موفق است، اما در مقیاس اتمی و زیراتمی با محدودیت‌هایی روبه‌رو می‌شود.
 
-  });
-
-});
-
-search.addEventListener('input', updateArticles);
-
-</script>
-
-</body>
-</html>
+مکانیک کوانتومی برای توضیح رفتار ماده و نور در این مقیاس توسعه پیدا کرد و توانست نتایج آزمایش‌هایی
